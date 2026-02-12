@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raghav Jewels | Royal Indian Jewellery Since 1988</title>
+    <meta name="description"
+        content="Raghav Jewels — BIS Hallmarked gold, certified diamonds, and bespoke bridal sets crafted in Jaipur since 1988.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #08091a;
+            --bg-alt: #0d0f24;
+            --bg-card: #111333;
+            --bg-card-hover: #161845;
+            --gold: #c5a147;
+            --gold-light: #e8cf8a;
+            --gold-dim: #7a6630;
+            --gold-bg: rgba(197, 161, 71, 0.06);
+            --ivory: #f5f0e8;
+            --text-main: #eee8dc;
+            --text-muted: #a09888;
+            --text-light: #6a6050;
+            --border: rgba(197, 161, 71, 0.12);
+            --border-hover: rgba(197, 161, 71, 0.3);
+            --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            --t: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--t);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- Progress Bar --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            z-index: 9999;
+            width: 0;
+        }
+
+        /* --- Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- Elegant Line Divider --- */
+        .line-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 2.5rem 0;
+        }
+
+        .line-divider::before,
+        .line-divider::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+        }
+
+        .line-divider span {
+            font-size: 0.6rem;
+            color: var(--gold-dim);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        /* --- Section Title --- */
+        .stitle {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .stitle .label {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            display: block;
+            font-weight: 500;
+        }
+
+        .stitle h2 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        .stitle .sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 1rem auto 0;
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 42px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--t);
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--bg-body);
+            box-shadow: 0 0 30px rgba(197, 161, 71, 0.2);
+        }
+
+        .btn-filled {
+            background: var(--gold);
+            color: var(--bg-body);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-filled:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        /* --- Gold Ticker --- */
+        .gold-ticker {
+            background: #05060f;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 7px 0;
+            font-size: 0.68rem;
+            letter-spacing: 1.5px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1001;
+            border-bottom: 1px solid rgba(197, 161, 71, 0.08);
+            transition: transform 0.4s ease;
+        }
+
+        .gold-ticker.hidden {
+            transform: translateY(-100%);
+        }
+
+        .gold-ticker .sep {
+            margin: 0 1.5rem;
+            color: var(--gold-dim);
+            opacity: 0.4;
+        }
+
+        .gold-ticker strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* --- Nav --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            top: 30px;
+            transition: 0.5s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(8, 9, 26, 0.96);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+            top: 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-align: center;
+        }
+
+        .logo-top {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 4px;
+            color: var(--gold-dim);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: 3px;
+        }
+
+        .logo-sub {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.45rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        nav.scrolled .logo-main {
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+        }
+
+        .nav-links a {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            position: relative;
+            font-weight: 400;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: var(--t);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-icon {
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--t);
+        }
+
+        .nav-icon:hover {
+            color: var(--gold);
+        }
+
+        /* --- Hero (Editorial / Full-bleed) --- */
+        .hero {
+            height: 100vh;
+            margin-top: 30px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.25) contrast(1.1);
+            animation: slowZoom 30s infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.12);
+            }
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, var(--bg-body) 0%, transparent 40%, transparent 60%, rgba(8, 9, 26, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 0 6rem 0;
+            max-width: 650px;
+            animation: fadeUp 1.5s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--gold-light);
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 480px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 3rem;
+            text-align: center;
+            color: var(--gold-dim);
+            font-size: 0.6rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .hero-scroll .line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold-dim), transparent);
+            margin: 10px auto 0;
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* --- Story Intro --- */
+        .story-section {
+            padding: 70px 0;
+            text-align: center;
+            background: var(--bg-body);
+        }
+
+        .story-section .story-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            line-height: 2;
+            color: var(--text-muted);
+            max-width: 780px;
+            margin: 0 auto;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .story-section em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* --- Products (Asymmetric 2+2 Grid) --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem;
+        }
+
+        .products-grid .product-card:first-child {
+            grid-row: 1 / 3;
+        }
+
+        .products-grid .product-card:first-child .prod-img {
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--t);
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 0 40px rgba(197, 161, 71, 0.08);
+        }
+
+        .prod-img {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .prod-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .product-card:hover .prod-img img {
+            transform: scale(1.06);
+        }
+
+        .tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--gold);
+            color: var(--bg-body);
+            padding: 4px 14px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 1.1rem;
+            color: var(--gold-dim);
+            cursor: pointer;
+            transition: var(--t);
+        }
+
+        .wishlist-btn:hover {
+            color: var(--gold);
+            transform: scale(1.2);
+        }
+
+        .prod-details {
+            padding: 1.3rem 1.5rem;
+        }
+
+        .prod-cat {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--gold-dim);
+            margin-bottom: 0.3rem;
+        }
+
+        .prod-details h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .prod-price {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* --- Collections (Panoramic + Stacked) --- */
+        .coll-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1.5rem;
+            height: 550px;
+        }
+
+        .coll-grid .coll-card:first-child {
+            grid-row: 1 / 3;
+        }
+
+        .coll-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .coll-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s ease;
+        }
+
+        .coll-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .coll-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(8, 9, 26, 0.85) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            transition: var(--t);
+        }
+
+        .coll-card:hover .coll-overlay {
+            background: linear-gradient(0deg, rgba(8, 9, 26, 0.92) 0%, rgba(8, 9, 26, 0.2) 60%);
+        }
+
+        .coll-overlay h3 {
+            font-size: 1.6rem;
+            color: var(--gold-light);
+            margin-bottom: 0.2rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .coll-overlay p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .coll-overlay .coll-link {
+            margin-top: 0.5rem;
+            font-size: 0.68rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* --- Promise / Trust (Bordered Cards) --- */
+        .promise-section {
+            background: var(--bg-body);
+        }
+
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .promise-card {
+            border: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--t);
+            background: var(--bg-card);
+        }
+
+        .promise-card:hover {
+            border-color: var(--gold-dim);
+            background: var(--bg-card-hover);
+        }
+
+        .promise-icon {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .promise-card h4 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .promise-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- Testimonial (Large Editorial) --- */
+        .testi-section {
+            background: var(--bg-alt);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .testi-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .testi-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--gold-dim);
+            line-height: 0.5;
+            margin-bottom: 2rem;
+            opacity: 0.4;
+        }
+
+        .testi-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        .testi-author {
+            font-size: 0.75rem;
+            color: var(--gold-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Craftsmanship (Text overlay style) --- */
+        .craft-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 520px;
+        }
+
+        .craft-img {
+            overflow: hidden;
+        }
+
+        .craft-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .craft-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-left: none;
+        }
+
+        .craft-text h2 {
+            font-size: 2.5rem;
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .craft-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        /* --- Occasions --- */
+        .occ-section {
+            background: var(--bg-card);
+        }
+
+        .occ-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .occ-card {
+            position: relative;
+            height: 380px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .occ-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .occ-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .occ-info {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(8, 9, 26, 0.85) 0%, transparent 45%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+        }
+
+        .occ-info h3 {
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            font-style: italic;
+            margin-bottom: 0.2rem;
+        }
+
+        .occ-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Visit --- */
+        .visit-section {
+            background: var(--bg-body);
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .visit-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .visit-info>p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .visit-detail {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.3rem;
+        }
+
+        .vd-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .visit-detail div h4 {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 0.15rem;
+        }
+
+        .visit-detail div p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .visit-map {
+            border: 1px solid var(--border);
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .visit-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Instagram --- */
+        .insta-section {
+            background: var(--bg-alt);
+        }
+
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+        }
+
+        .insta-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .insta-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .insta-item::after {
+            content: '♡';
+            position: absolute;
+            inset: 0;
+            background: rgba(197, 161, 71, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.4rem;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .insta-item:hover::after {
+            opacity: 1;
+        }
+
+        /* --- Newsletter --- */
+        .news-section {
+            position: relative;
+            padding: 80px 0;
+            background: url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600&q=80') center/cover fixed;
+        }
+
+        .news-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(8, 9, 26, 0.9), rgba(17, 19, 51, 0.85));
+        }
+
+        .news-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .news-inner .stitle h2 {
+            color: #fff;
+        }
+
+        .news-form {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .news-form input {
+            padding: 1rem 2rem;
+            width: 380px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-right: none;
+            color: #fff;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .news-form input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .news-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .news-form button {
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            border: none;
+            color: var(--bg-body);
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.72rem;
+            transition: var(--t);
+        }
+
+        .news-form button:hover {
+            background: var(--gold-light);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #050610;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.4);
+            max-width: 280px;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+
+        .soc {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-dim);
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+
+        .soc:hover {
+            background: var(--gold);
+            color: var(--bg-body);
+            border-color: var(--gold);
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.82rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+            padding-left: 4px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+        }
+
+        /* WhatsApp */
+        .wa-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25d366;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            font-size: 1.4rem;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid .product-card:first-child .prod-img {
+                min-height: 300px;
+            }
+
+            .products-grid .product-card:first-child {
+                grid-row: auto;
+            }
+
+            .coll-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .coll-grid .coll-card:first-child {
+                grid-row: auto;
+            }
+
+            .coll-card {
+                height: 300px;
+            }
+
+            .promise-grid,
+            .occ-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-grid,
+            .visit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .craft-text {
+                border-left: 1px solid var(--border);
+                border-top: none;
+                padding: 2.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .insta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .news-form {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .news-form input {
+                width: 100%;
+                max-width: 320px;
+                border-right: 1px solid var(--border);
+            }
+
+            .stitle h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content {
+                padding-bottom: 4rem;
+            }
+
+            .gold-ticker {
+                font-size: 0.58rem;
+            }
+
+            .gold-ticker .sep {
+                margin: 0 0.5rem;
+            }
+        }
+
+        /* Section padding */
+        .sp {
+            padding: 80px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Gold Ticker -->
+    <div class="gold-ticker" id="goldTicker">
+        Today's Rate: <strong>22K — ₹6,250/g</strong>
+        <span class="sep">|</span>
+        <strong>24K — ₹6,820/g</strong>
+        <span class="sep">|</span>
+        BIS Hallmarked <span class="sep">|</span> Free Shipping on ₹50,000+
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <a href="https://wa.me/919876543210" class="wa-float" target="_blank" title="WhatsApp">💬</a>
+
+    <!-- Nav -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-top">Est. 1988</div>
+                <div class="logo-main">RAGHAV</div>
+                <div class="logo-sub">J E W E L S</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">Legacy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero (Editorial Left-Aligned) -->
+    <header class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1800&q=80" alt="Raghav Jewels">
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-eyebrow">Since 1988 · Jaipur</div>
+                <h1>Where Heritage<br>Meets <em>Elegance</em></h1>
+                <p class="hero-desc">Three generations of master artisans crafting gold and diamond heirlooms that
+                    celebrate the grandeur of Indian tradition.</p>
+                <div class="hero-btns">
+                    <a href="#collections" class="btn btn-filled">Explore Collections</a>
+                    <a href="#contact" class="btn">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="line"></div>
+        </div>
+    </header>
+
+    <!-- Story -->
+    <section class="story-section">
+        <div class="container reveal">
+            <div class="line-divider"><span>Legacy</span></div>
+            <p class="story-text">
+                In the narrow lanes of Jaipur's Sarafa Bazar, where the scent of saffron meets the glint of gold,
+                <em>Raghav Jewels</em> has been turning precious metals into timeless heirlooms —
+                each piece a testament to <em>royal craftsmanship</em>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Products (Asymmetric Grid) -->
+    <section class="sp" style="background: var(--bg-body);" id="products">
+        <div class="container">
+            <div class="stitle reveal">
+                <span class="label">New Arrivals</span>
+                <h2>Curated for Royalty</h2>
+                <p class="sub">Handpicked masterpieces where ancient artistry meets modern soul.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card reveal" style="transition-delay: 0.1s;">
+                    <div class="prod-img">
+                        <span class="tag">Featured</span>
+                        <div class="wishlist-btn">♡</div>
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=800&q=80"
+                            alt="Rani Haar">
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Necklaces</div>
+                        <h4>Rani Haar Set</h4>
+                        <div class="prod-price">₹ 1,45,000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal" style="transition-delay: 0.2s;">
+                    <div class="prod-img">
+                        <span class="tag">New</span>
+                        <div class="wishlist-btn">♡</div>
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=800&q=80"
+                            alt="Emerald Ring">
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Rings</div>
+                        <h4>Royal Emerald Ring</h4>
+                        <div class="prod-price">₹ 48,000</div>
+                    </div>
+                </div>
+                <div class="product-card reveal" style="transition-delay: 0.3s;">
+                    <div class="prod-img">
+                        <div class="wishlist-btn">♡</div>
+                        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800&q=80"
+                            alt="Temple Jhumkas">
+                    </div>
+                    <div class="prod-details">
+                        <div class="prod-cat">Earrings</div>
+                        <h4>Temple Jhumkas</h4>
+                        <div class="prod-price">₹ 28,500</div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 2.5rem;">
+                <a href="#" class="btn reveal">See All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections (Panoramic Layout) -->
+    <section class="sp" style="background: var(--bg-alt);" id="collections">
+        <div class="container">
+            <div class="stitle reveal">
+                <span class="label">Our Specialties</span>
+                <h2>The Collections</h2>
+                <p class="sub">From antique temple jewellery to contemporary diamond brilliance.</p>
+            </div>
+            <div class="coll-grid">
+                <div class="coll-card reveal-left">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=900&q=80"
+                        alt="Antique Gold">
+                    <div class="coll-overlay">
+                        <h3>Antique Gold</h3>
+                        <p>Temple jewellery inspired by ancient royal heritage</p>
+                        <a href="#" class="coll-link">Explore →</a>
+                    </div>
+                </div>
+                <div class="coll-card reveal-right" style="transition-delay: 0.15s;">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&q=80"
+                        alt="Polki Kundan">
+                    <div class="coll-overlay">
+                        <h3>Polki & Kundan</h3>
+                        <p>Uncut diamonds set in pure gold</p>
+                        <a href="#" class="coll-link">Explore →</a>
+                    </div>
+                </div>
+                <div class="coll-card reveal-right" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80" alt="Diamonds">
+                    <div class="coll-overlay">
+                        <h3>Diamond Sets</h3>
+                        <p>Contemporary elegance meets sparkle</p>
+                        <a href="#" class="coll-link">Explore →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise / Trust -->
+    <section class="sp promise-section">
+        <div class="container">
+            <div class="stitle reveal">
+                <span class="label">Our Promise</span>
+                <h2>Why Families Trust Us</h2>
+            </div>
+            <div class="promise-grid">
+                <div class="promise-card reveal" style="transition-delay: 0.1s;">
+                    <span class="promise-icon">✦</span>
+                    <h4>BIS Hallmarked</h4>
+                    <p>Every gold piece certified — 22K and 24K guaranteed purity.</p>
+                </div>
+                <div class="promise-card reveal" style="transition-delay: 0.2s;">
+                    <span class="promise-icon">💎</span>
+                    <h4>IGI Certified</h4>
+                    <p>International certificate of authenticity with every diamond.</p>
+                </div>
+                <div class="promise-card reveal" style="transition-delay: 0.3s;">
+                    <span class="promise-icon">⚒</span>
+                    <h4>Custom Design</h4>
+                    <p>Bring your vision — our karigars will craft your dream piece.</p>
+                </div>
+                <div class="promise-card reveal" style="transition-delay: 0.4s;">
+                    <span class="promise-icon">∞</span>
+                    <h4>Lifetime Exchange</h4>
+                    <p>Transparent exchange and buyback — your gold always holds value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="sp testi-section">
+        <div class="container testi-inner reveal">
+            <div class="stitle"><span class="label">Patrons Speak</span></div>
+            <div class="testi-mark">"</div>
+            <div class="testi-quote">"Raghav Jewels crafted our entire bridal trousseau — the gold quality is impeccable
+                and the designs are truly one of a kind. Our family has trusted them for three generations."</div>
+            <div class="testi-author">— Priya Malhotra, Patron since 2004</div>
+        </div>
+    </section>
+
+    <!-- Craftsmanship (Side-by-Side) -->
+    <section id="about" style="background: var(--bg-body);">
+        <div class="craft-grid">
+            <div class="craft-img reveal-left">
+                <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=900&q=80" alt="Craftsmanship">
+            </div>
+            <div class="craft-text reveal-right">
+                <span class="label"
+                    style="display:block; margin-bottom:0.8rem; font-size:0.7rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); font-weight:500;">Our
+                    Heritage</span>
+                <h2>A Legacy of<br>Royal Craft</h2>
+                <p>Founded in 1988 by Shri Raghav Kumar in the heart of Jaipur, Raghav Jewels began as a
+                    small workshop driven by an unshakable commitment to <strong
+                        style="color: var(--gold-light);">purity and artistry</strong>.</p>
+                <p>Today, three generations later, that same passion defines every piece — from intricate meenakari
+                    to delicate filigree of South Indian temple necklaces.</p>
+                <a href="#" class="btn" style="margin-top: 1rem;">Discover Our Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Occasions -->
+    <section class="sp occ-section">
+        <div class="container">
+            <div class="stitle reveal">
+                <span class="label">For Every Celebration</span>
+                <h2>Shop by Occasion</h2>
+            </div>
+            <div class="occ-grid">
+                <div class="occ-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80" alt="Wedding">
+                    <div class="occ-info">
+                        <h3>Weddings</h3>
+                        <p>Complete bridal trousseau & statement sets</p>
+                    </div>
+                </div>
+                <div class="occ-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=800&q=80" alt="Festivals">
+                    <div class="occ-info">
+                        <h3>Festivals</h3>
+                        <p>Diwali, Navratri & celebration specials</p>
+                    </div>
+                </div>
+                <div class="occ-card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1589128771221-180fa304613f?w=800&q=80" alt="Everyday">
+                    <div class="occ-info">
+                        <h3>Everyday Elegance</h3>
+                        <p>Lightweight & modern daily wear</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="sp visit-section" id="visit">
+        <div class="container">
+            <div class="stitle reveal">
+                <span class="label">Experience In Person</span>
+                <h2>Visit Our Showroom</h2>
+            </div>
+            <div class="visit-grid">
+                <div class="visit-info reveal-left">
+                    <h3>A Royal Experience Awaits</h3>
+                    <p>Step into our grand showroom in the heart of Jaipur and experience the sparkle of fine jewellery
+                        up close.</p>
+                    <div class="visit-detail">
+                        <div class="vd-icon">📍</div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Sarafa Bazar, Gold Market Lane,<br>Jaipur, Rajasthan</p>
+                        </div>
+                    </div>
+                    <div class="visit-detail">
+                        <div class="vd-icon">🕐</div>
+                        <div>
+                            <h4>Store Hours</h4>
+                            <p>Mon – Sat: 10 AM – 9 PM<br>Sunday: 11 AM – 7 PM</p>
+                        </div>
+                    </div>
+                    <div class="visit-detail">
+                        <div class="vd-icon">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn" style="margin-top: 0.5rem;">Book Appointment</a>
+                </div>
+                <div class="visit-map reveal-right">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Showroom">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="sp insta-section">
+        <div class="container">
+            <div class="stitle reveal">
+                <span class="label">Follow Us</span>
+                <h2>@raghav_jewels</h2>
+                <p class="sub">New drops, behind-the-scenes, and royal inspiration.</p>
+            </div>
+            <div class="insta-grid">
+                <div class="insta-item reveal" style="transition-delay: 0.05s;"><img
+                        src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?w=400&q=80" alt=""></div>
+                <div class="insta-item reveal" style="transition-delay: 0.1s;"><img
+                        src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=400&q=80" alt=""></div>
+                <div class="insta-item reveal" style="transition-delay: 0.15s;"><img
+                        src="https://images.unsplash.com/photo-1602752250015-52934bc45613?w=400&q=80" alt=""></div>
+                <div class="insta-item reveal" style="transition-delay: 0.2s;"><img
+                        src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=400&q=80" alt=""></div>
+            </div>
+            <div class="text-center" style="margin-top: 2rem;">
+                <a href="#" class="btn reveal">Follow on Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="news-section" id="contact">
+        <div class="container news-inner reveal">
+            <div class="stitle">
+                <span class="label">Stay Connected</span>
+                <h2>Join the Raghav Family</h2>
+            </div>
+            <p style="color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto;">
+                Be the first to know about new collections, exclusive offers, and festive specials.</p>
+            <form class="news-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Raghav Jewels</div>
+                    <p class="footer-desc">Royal Indian jewellery crafted with three generations of trust — BIS
+                        hallmarked gold, IGI certified diamonds, and bespoke bridal collections since 1988.</p>
+                    <div class="social-row">
+                        <a href="#" class="soc">IG</a>
+                        <a href="#" class="soc">FB</a>
+                        <a href="#" class="soc">YT</a>
+                        <a href="#" class="soc">TW</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Collections</h4>
+                    <ul>
+                        <li><a href="#">Antique Gold</a></li>
+                        <li><a href="#">Polki & Kundan</a></li>
+                        <li><a href="#">Diamond Sets</a></li>
+                        <li><a href="#">Bridal Trousseau</a></li>
+                        <li><a href="#">Daily Wear</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Our Heritage</a></li>
+                        <li><a href="#">Craftsmanship</a></li>
+                        <li><a href="#">Purity Promise</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Exchange Policy</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Book Appointment</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2025 Raghav Jewels · Crafted with ♥ in Jaipur, India</div>
+        </div>
+    </footer>
+
+    <script>
+        const ticker = document.getElementById('goldTicker');
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                ticker.classList.add('hidden');
+                navbar.style.top = '0';
+                navbar.classList.add('scrolled');
+            } else {
+                ticker.classList.remove('hidden');
+                navbar.style.top = '30px';
+                navbar.classList.remove('scrolled');
+            }
+
+            // Progress
+            const st = document.documentElement.scrollTop;
+            const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('scrollProgress').style.width = (st / sh * 100) + '%';
+        });
+
+        // Reveal
+        const ro = new IntersectionObserver(es => {
+            es.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => ro.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Active nav
+        const secs = document.querySelectorAll('section[id], header[id]');
+        const nls = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            secs.forEach(s => { if (window.scrollY >= s.offsetTop - 200) cur = s.getAttribute('id'); });
+            nls.forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('href') === '#' + cur) l.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
